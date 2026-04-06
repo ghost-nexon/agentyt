@@ -13,12 +13,12 @@ HF_TOKEN = os.environ['HF_TOKEN']
 EMAIL_ADDRESS = os.environ['EMAIL_ADDRESS']
 EMAIL_PASSWORD = os.environ['EMAIL_PASSWORD']
 
-# 2. Ask YouTube for the top coding videos from the last 24 hours
+# 2. Ask YouTube for top exam preparation videos from the last 24 hours
 yesterday = (datetime.utcnow() - timedelta(days=1)).isoformat("T") + "Z"
 url = "https://youtube.googleapis.com/youtube/v3/search"
 params = {
     "part": "snippet",
-    "q": "coding | programming | web development | python | AI",
+    "q": "SSC exam preparation | RRB exam preparation | current affairs 2026 | general knowledge | reasoning tricks | maths for competitive exams",
     "order": "viewCount",
     "publishedAfter": yesterday,
     "maxResults": 5,
@@ -50,15 +50,15 @@ client = OpenAI(
 )
 
 # We ask the AI to specifically write HTML and CSS
-prompt_message = f"""You are an expert developer. Read these YouTube videos. 
-Filter out clickbait and write a beautifully formatted HTML email summarizing the best ones I should watch today. 
+prompt_message = f"""You are an expert educator for competitive exams. Read these YouTube videos about SSC, RRB, and current affairs.
+Filter out low-quality content and write a beautifully formatted HTML email summarizing the best study materials I should watch today.
 
 STRICT RULES:
 1. Output ONLY valid HTML code. Do not use markdown like ```html.
-2. Use professional, clean inline CSS (e.g., font-family: Arial; background-color: #f4f4f9; padding: 20px; border-radius: 10px;).
+2. Use professional, clean inline CSS (e.g., font-family: 'Segoe UI', Arial; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 10px;).
 3. For EACH video, you MUST display its Thumbnail image using an HTML <img> tag (style="width: 100%; max-width: 320px; border-radius: 8px;").
 4. Make the video Title a bold, clickable hyperlink.
-5. Add a 1-sentence summary below each video.
+5. Add a 1-sentence summary below each video explaining which exam topic it covers (SSC CGL, SSC CHSL, RRB NTPC, RRB JE, or Current Affairs).
 
 Here is the video data:
 {video_text}
@@ -88,7 +88,7 @@ print("Sending email...")
 msg = MIMEMultipart()
 msg['From'] = EMAIL_ADDRESS
 msg['To'] = EMAIL_ADDRESS
-msg['Subject'] = "🚀 Your DeepSeek AI Agent Report"
+msg['Subject'] = "📚 Your Daily SSC & RRB Exam Preparation Guide + Current Affairs"
 
 # THIS IS THE MAGIC: Change 'plain' to 'html' so Gmail renders the CSS and Images
 msg.attach(MIMEText(html_content, 'html'))
@@ -100,4 +100,4 @@ server.login(EMAIL_ADDRESS, EMAIL_PASSWORD)
 server.send_message(msg)
 server.quit()
 
-print("Success! HTML Email delivered.")
+print("Success! HTML Email delivered with exam preparation content.")
